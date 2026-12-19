@@ -40,12 +40,9 @@
 
 .bona .book {
   isolation: isolate;
-  background: linear-gradient(#ffe1dd, transparent min(36vw, 440px));
+  background: linear-gradient(#ffe1dd, var(--paper) min(36vw, 440px));
 }
 
-.bona .book::before {
-  background-image: radial-gradient(ellipse 50% 100% at 50% 100%, #ffe1dd 97%, transparent 100%);
-}
 
 
 .book .pour,
@@ -59,42 +56,42 @@
 
 .book .pour {
   width: 26%;
-  height: clamp(245px, 32vw, 570px);
   transform-origin: top;
-  filter: drop-shadow(0 5px 4px #a2002821);
+  mask-image: linear-gradient(transparent, black 26px);
+  height: 100%;
+  overflow: clip;
 }
 
 .pour.left { left: 0; }
-.pour.right { right: 0; transform: scale(-1, .84); }
+.pour.right { right: 0; transform: scale(-1, .89); }
 
 .book::after {
   inset-inline: 0;
   height: clamp(200px, 28vw, 470px);
-  background: url("./berry-CNWtWfoq.webp") 15% 53% / 5% auto no-repeat,
+  background: url("./berry-CNWtWfoq.webp") 16% 55% / 7% auto no-repeat,
               url("./petal-pyFujtU4.webp") 23% 35% / 2% auto no-repeat,
-              url("./berry-CNWtWfoq.webp") 92% 76% / 4% auto no-repeat,
+              url("./berry-CNWtWfoq.webp") 87% 67% / 6% auto no-repeat,
               url("./petal-pyFujtU4.webp") 82% 45% / 3% auto no-repeat;
 }
 
 @media (max-width: 700px) {
   .book .pour {
     width: 24%;
-    height: 174px;
   }
 
   .book::after {
     height: 118px;
-    background-position: 16% 87%, 25% 47%, 93% 85%, 80% 48%;
+    background-position: 16% 87%, 25% 47%, 87% 85%, 80% 48%;
     background-size: 8% auto, 4% auto, 6% auto, 4% auto;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .book .pour {
+  .book .pour svg {
     animation: syrup-flow 5s ease-in-out infinite alternate;
   }
 
-  .book .pour.right {
+  .book .pour.right svg {
     animation-delay: -3s;
   }
 
@@ -178,4 +175,107 @@
   .bona .picks article { width: min(92%, 380px); rotate: -2deg; }
   .bona .picks article:nth-child(2) { translate: none; }
   .bona .picks article:last-child { rotate: -3deg; }
+}
+
+/* Both canvases fade into the same pink ground. */
+.bona main { background: var(--blush); }
+.bona .hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--blush) 2%, transparent 18%);
+}
+.bona .hero.vincent::before {
+  background: linear-gradient(var(--blush), transparent 16%, transparent 80%, #ffe1dd 98%);
+}
+.bona .hero .intro { position: relative; z-index: 2; }
+.bona .hero .down { z-index: 2; }
+@media (max-width: 760px) {
+  .bona .hero::before { background: linear-gradient(to top, var(--blush) 1%, transparent 16vw); }
+  .bona .hero.vincent::before { background: linear-gradient(to top, #ffe1dd 1%, transparent 17vw); }
+}
+
+.pour svg {
+  display: block;
+  height: clamp(245px, 32vw, 570px);
+  overflow: visible;
+  transform-origin: top;
+}
+@media (max-width: 700px) {
+  .pour svg { height: 150px; }
+}
+
+.bona .story {
+  background: linear-gradient(var(--paper), #ffded9 29%, var(--blush));
+}
+.bona .story::before,
+.bona footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.bona .story::before {
+  background: url("./rose-BvTBTY2D.webp") 18% 24% / 4% auto no-repeat,
+              url("./petal-pyFujtU4.webp") 86% 80% / 5% auto no-repeat;
+}
+.bona footer {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--blush), #b55060 min(4vw, 50px), #790e26 min(8vw, 100px));
+  padding-top: calc(min(8vw, 100px) + 3em);
+}
+.bona footer::before {
+  background: url("./berry-CNWtWfoq.webp") 94% 0 / clamp(65px, 10vw, 160px) auto no-repeat;
+}
+.bona .picks article::after {
+  content: "";
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 1;
+  right: -5%;
+  bottom: 24%;
+  background: url("./berry-CNWtWfoq.webp") center / contain no-repeat;
+  rotate: 14deg;
+  pointer-events: none;
+}
+.bona .picks article:nth-child(2)::after {
+  background-image: url("./butterfly-BgtLV2Ve.webp");
+  left: -6%;
+  bottom: 27%;
+  rotate: -24deg;
+}
+.bona .picks article:last-child::after {
+  background-image: url("./rose-BvTBTY2D.webp");
+  width: 16%;
+  rotate: -30deg;
+}
+
+/* Fine paper grain on the illustrations and gallery prints. */
+.bona .picture::after,
+.bona .book::before,
+.bona .story::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  height: auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.46 .86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23grain)' opacity='.65' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  opacity: .15;
+  mix-blend-mode: multiply;
+}
+.bona .picture::after { opacity: .56; mix-blend-mode: soft-light; }
+.bona .picture img { filter: sepia(.14) contrast(.95); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bona .tabs button { transition: background-color .28s, color .28s; }
+  .bona .picks, .bona .dishes, .bona .find {
+    animation: page-wash .48s ease-out;
+  }
+}
+@keyframes page-wash {
+  from { opacity: 0; translate: 0 12px; }
 }
