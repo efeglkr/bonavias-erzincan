@@ -47,8 +47,8 @@
   background-image: radial-gradient(ellipse 50% 100% at 50% 100%, #ffe1dd 97%, transparent 100%);
 }
 
-.book > .wrap::before,
-.book > .wrap::after,
+
+.book .pour,
 .book::after {
   content: "";
   position: absolute;
@@ -57,53 +57,44 @@
   top: 0;
 }
 
-.book > .wrap::before,
-.book > .wrap::after {
-  width: 27%;
-  height: clamp(130px, 22vw, 380px);
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20280%22%20preserveAspectRatio%3D%22none%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22jam%22%20x2%3D%22.15%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23ef8191%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.52%22%20stop-color%3D%22%23de3554%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23af082e%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url(%23jam)%22%20d%3D%22M0%200H320C245%204%20247%2036%20208%2036C168%2036%20184%2087%20163%2087C140%2087%20164%2044%20129%2044C76%2044%20109%20150%2083%20150C59%20150%2083%2090%2058%2090C22%2090%2054%20243%2024%20243C9%20243%2014%20218%200%20215Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ffcfcc%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.72%22%0A%20%20%20%20d%3D%22M31%20178Q34%20218%2028%20228M89%20108Q91%20126%2085%20137M166%2065L164%2076M204%2027Q230%2030%20245%2016%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%2224%22%20cy%3D%22268%22%20rx%3D%226%22%20ry%3D%229%22%20fill%3D%22%23c92443%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22164%22%20cy%3D%22106%22%20r%3D%224%22%20fill%3D%22%23df4763%22%2F%3E%0A%3C%2Fsvg%3E%0A") left top / 100% 100% no-repeat;
+.book .pour {
+  width: 26%;
+  height: clamp(245px, 32vw, 570px);
   transform-origin: top;
+  filter: drop-shadow(0 5px 4px #a2002821);
 }
 
-.book > .wrap::before {
-  left: 0;
-}
-
-.book > .wrap::after {
-  right: 0;
-  transform: scale(-1, .77);
-}
+.pour.left { left: 0; }
+.pour.right { right: 0; transform: scale(-1, .84); }
 
 .book::after {
   inset-inline: 0;
   height: clamp(200px, 28vw, 470px);
-  background: url("./berry-CNWtWfoq.webp") 13% 51% / 5% auto no-repeat,
+  background: url("./berry-CNWtWfoq.webp") 15% 53% / 5% auto no-repeat,
               url("./petal-pyFujtU4.webp") 23% 35% / 2% auto no-repeat,
-              url("./berry-CNWtWfoq.webp") 96% 86% / 4% auto no-repeat,
+              url("./berry-CNWtWfoq.webp") 92% 76% / 4% auto no-repeat,
               url("./petal-pyFujtU4.webp") 82% 45% / 3% auto no-repeat;
 }
 
 @media (max-width: 700px) {
-  .book > .wrap::before,
-  .book > .wrap::after {
+  .book .pour {
     width: 24%;
-    height: 104px;
+    height: 174px;
   }
 
   .book::after {
     height: 118px;
-    background-position: 12% 86%, 25% 47%, 93% 85%, 80% 48%;
+    background-position: 16% 87%, 25% 47%, 93% 85%, 80% 48%;
     background-size: 8% auto, 4% auto, 6% auto, 4% auto;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .book > .wrap::before,
-  .book > .wrap::after {
+  .book .pour {
     animation: syrup-flow 5s ease-in-out infinite alternate;
   }
 
-  .book > .wrap::after {
+  .book .pour.right {
     animation-delay: -3s;
   }
 
@@ -113,8 +104,8 @@
 }
 
 @keyframes syrup-flow {
-  from { scale: 1 .88; }
-  to { scale: 1 1.07; }
+  from { scale: 1 .97; }
+  to { scale: 1 1.03; }
 }
 
 @keyframes berry-drift {
@@ -123,4 +114,68 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bona .vincent .piece img { animation: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pour ellipse {
+    animation: drip 2.8s cubic-bezier(.65,0,.85,.4) infinite;
+  }
+
+  .pour.right ellipse { animation-delay: -1.3s; }
+  .pour ellipse + ellipse { animation-duration: 3.7s; }
+}
+
+@keyframes drip {
+  0%, 35% { translate: 0 -21px; opacity: 0; }
+  60% { opacity: 1; }
+  100% { translate: 0 44px; opacity: 0; }
+}
+
+/* Three instant prints held by strips of gingham tape. */
+.bona .picks {
+  gap: max(2.5vw, 24px);
+  padding: 3.5em 0 2em;
+}
+
+.bona .picks article {
+  position: relative;
+  padding: clamp(10px, 1vw, 20px);
+  background: #fffcf6;
+  box-shadow: 0 2px 5px #6f202015, 0 14px 32px #74221e21;
+  rotate: -4deg;
+  border-radius: 4px;
+}
+
+.bona .picks article:nth-child(2) {
+  rotate: 2deg;
+  translate: 0 -2em;
+}
+
+.bona .picks article:last-child { rotate: 4deg; }
+
+.bona .picks article::before {
+  content: "";
+  position: absolute;
+  top: -1em;
+  left: 32%;
+  width: 36%;
+  height: 2.1em;
+  z-index: 1;
+  rotate: -7deg;
+  background: linear-gradient(90deg, #c605343b 50%, transparent 50%),
+              linear-gradient(#c605343b 50%, transparent 50%), #fff4e7e6;
+  background-size: 14px 14px;
+  box-shadow: 0 1px 3px #47101316;
+}
+
+.bona .picks article:nth-child(2)::before { rotate: 6deg; }
+.bona .picks .picture { aspect-ratio: 1; border-radius: 2px; }
+.bona .picks .pname { padding: 1em .45em .45em; align-items: center; }
+.bona .picks h3 { font: 600 italic clamp(23px, 2vw, 40px)/1.05 var(--ital); }
+
+@media (max-width: 760px) {
+  .bona .picks { gap: 3.2em; padding-top: 1.8em; }
+  .bona .picks article { width: min(92%, 380px); rotate: -2deg; }
+  .bona .picks article:nth-child(2) { translate: none; }
+  .bona .picks article:last-child { rotate: -3deg; }
 }
