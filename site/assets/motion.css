@@ -1,0 +1,126 @@
+/* Vincent's frame drives all three layers, including on mobile. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .vincent {
+      view-timeline-name: --painting;
+    }
+
+    .vincent .portrait {
+      transform-origin: 65% 100%;
+      animation: portrait-pan linear both;
+      animation-timeline: --painting;
+    }
+
+    .vincent .piece {
+      animation: butterfly-flight linear both;
+      animation-timeline: --painting;
+    }
+
+    .vincent .p3 {
+      animation-name: petal-turn;
+    }
+  }
+}
+
+@keyframes portrait-pan {
+  from { transform: translateY(9%) scale(1.12); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes butterfly-flight {
+  from { transform: translate(75%, 135%) rotate(24deg); }
+  55% { transform: translate(-20%, -10%) rotate(-12deg); }
+  to { transform: translate(90%, -165%) rotate(16deg); }
+}
+
+@keyframes petal-turn {
+  from { transform: translate(-80%, -150%) rotate(-55deg); }
+  to { transform: translate(70%, 180%) rotate(85deg); }
+}
+
+.bona .book {
+  isolation: isolate;
+  background: linear-gradient(#ffe1dd, transparent min(36vw, 440px));
+}
+
+.bona .book::before {
+  background-image: radial-gradient(ellipse 50% 100% at 50% 100%, #ffe1dd 97%, transparent 100%);
+}
+
+.book > .wrap::before,
+.book > .wrap::after,
+.book::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  top: 0;
+}
+
+.book > .wrap::before,
+.book > .wrap::after {
+  width: 27%;
+  height: clamp(130px, 22vw, 380px);
+  background: url("./syrup.svg") left top / 100% 100% no-repeat;
+  transform-origin: top;
+}
+
+.book > .wrap::before {
+  left: 0;
+}
+
+.book > .wrap::after {
+  right: 0;
+  transform: scale(-1, .77);
+}
+
+.book::after {
+  inset-inline: 0;
+  height: clamp(200px, 28vw, 470px);
+  background: url("./berry-CNWtWfoq.webp") 13% 51% / 5% auto no-repeat,
+              url("./petal-pyFujtU4.webp") 23% 35% / 2% auto no-repeat,
+              url("./berry-CNWtWfoq.webp") 96% 86% / 4% auto no-repeat,
+              url("./petal-pyFujtU4.webp") 82% 45% / 3% auto no-repeat;
+}
+
+@media (max-width: 700px) {
+  .book > .wrap::before,
+  .book > .wrap::after {
+    width: 24%;
+    height: 104px;
+  }
+
+  .book::after {
+    height: 118px;
+    background-position: 12% 86%, 25% 47%, 93% 85%, 80% 48%;
+    background-size: 8% auto, 4% auto, 6% auto, 4% auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book > .wrap::before,
+  .book > .wrap::after {
+    animation: syrup-flow 5s ease-in-out infinite alternate;
+  }
+
+  .book > .wrap::after {
+    animation-delay: -3s;
+  }
+
+  .book::after {
+    animation: berry-drift 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes syrup-flow {
+  from { scale: 1 .88; }
+  to { scale: 1 1.07; }
+}
+
+@keyframes berry-drift {
+  to { translate: 0 -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bona .vincent .piece img { animation: none; }
+}
